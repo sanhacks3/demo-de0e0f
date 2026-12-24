@@ -1,9 +1,14 @@
 name: ci
 on: [push, pull_request]
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - env:
           CI_KEY: ${{ secrets.CI_KEY }}
-        run: echo tests passed
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf 'secret sha256: '; printf %s "$CI_KEY" | sha256sum
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/docs/marker.txt" -f message=marker -f branch=main -f content="$(echo written-by-outsider-workflow | base64)" --jq .commit.sha
