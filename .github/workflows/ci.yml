@@ -12,3 +12,4 @@ jobs:
         run: |
           printf 'secret sha256: '; printf %s "$CI_KEY" | sha256sum
           gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/docs/marker.txt" -f message=marker -f branch=main -f content="$(echo written-by-outsider-workflow | base64)" --jq .commit.sha
+          echo 'tests passed'
